@@ -16,7 +16,7 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ## Running unit tests
 
-Run `npm test` (runs the engine.io version guard, then `ng test`) to execute the unit tests via [Karma](https://karma-runner.github.io). Karma 6 needs Node.js 10.2 or later (Node 12 is used in CI/dev setup). Run `npm run check:engine-io` after any install to confirm engine.io >= 6.6.12 (CVE-2026-137200).
+Run `npm test` (runs the engine.io version guard, then `ng test`) to execute the unit tests via [Karma](https://karma-runner.github.io). Karma 6 needs Node.js 10.2 or later (the dev environment uses Node 12). Run `npm run check:engine-io` after any install to confirm engine.io >= 6.6.12 (CVE-2026-137200).
 
 ## Running end-to-end tests
 
