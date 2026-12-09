@@ -58,7 +58,9 @@ test('logout reloads the current page', async ({ page }, testInfo) => {
   await page.getByRole('link', { name: 'User Account' }).click();
   await expect(page).toHaveURL(/\/userAccount$/);
   const reloaded = page.waitForEvent('load');
+  const logoutRequest = page.waitForRequest((req) => new URL(req.url()).pathname === '/logout');
   await page.getByText('Logout', { exact: true }).click();
+  await logoutRequest;
   await reloaded;
   await expect(page).toHaveURL(/\/userAccount$/);
   await expect(page.getByRole('heading', { name: 'User Account Page' })).toBeVisible();
