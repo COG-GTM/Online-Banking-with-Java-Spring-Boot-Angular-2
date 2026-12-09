@@ -1,4 +1,5 @@
 import { request } from '@playwright/test';
+import type { ResultSetHeader } from 'mysql2';
 import { randomBytes } from 'node:crypto';
 import { rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -61,11 +62,14 @@ export default async function globalSetup() {
     });
   }
 
-  await db.query(
+  const [grant] = await db.query<ResultSetHeader>(
     "INSERT INTO user_role (role_id, user_id) SELECT r.role_id, u.user_id FROM role r, user u WHERE r.name = 'ROLE_ADMIN' AND u.username = ?",
     [run.admin.username],
   );
   await db.end();
+  if (grant.affectedRows !== 1) {
+    throw new Error(`Could not grant ROLE_ADMIN to ${run.admin.username}: check the role table has ROLE_USER and ROLE_ADMIN.`);
+  }
 
   writeFileSync(RUN_FILE, JSON.stringify(run, null, 2), { mode: 0o600 });
 }
