@@ -5,6 +5,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './specs',
   globalSetup: './global-setup.ts',
+  globalTeardown: './global-teardown.ts',
   workers: 1,
   fullyParallel: false,
   retries: 0,

@@ -17,4 +17,4 @@ portals call (the upgraded one reads it from `AdminPortal/src/environments/envir
 Global setup signs up throw-away users with random passwords and seeds transactions and appointments through the backend;
 it needs database access only to grant the admin role.
 
-Run it against a disposable database: the seeded users, transactions and appointments (and the admin role grant) are left in place, and screenshots capture whatever the lists contain.
+Run it against a disposable database: the seeded users, transactions and appointments are left in place (global teardown revokes the admin role grant), and screenshots capture whatever the lists contain.
