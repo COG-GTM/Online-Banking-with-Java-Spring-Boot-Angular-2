@@ -15,20 +15,22 @@
     </tr>
   </thead>
   <tbody>
-    @for (user of userList; track user) {
+    @for (user of userList(); track user.username) {
       <tr>
-        <td>{{user.username}}</td>
-        <td>{{user.firstName}}</td>
-        <td>{{user.lastName}}</td>
-        <td>{{user.email}}</td>
-        <td>{{user.phone}}</td>
-        <td><a (click)="onSelectPrimary(user.username)" style="cursor: pointer;">{{user.primaryAccount.accountBalance}}</a></td>
-        <td><a (click)="onSelectSavings(user.username)" style="cursor: pointer;">{{user.savingsAccount.accountBalance}}</a></td>
-        <td>{{user.enabled}}</td>
-        <td [hidden]="user.enabled"><a (click)="enableUser(user.username)" style="cursor: pointer;">Enable</a></td>
-        <td [hidden]="!user.enabled"><a (click)="disableUser(user.username)" style="cursor: pointer;">Disable</a></td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.firstName }}</td>
+        <td>{{ user.lastName }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone }}</td>
+        <td><a (click)="onSelectPrimary(user.username)" style="cursor: pointer;">{{ user.primaryAccount.accountBalance }}</a></td>
+        <td><a (click)="onSelectSavings(user.username)" style="cursor: pointer;">{{ user.savingsAccount.accountBalance }}</a></td>
+        <td>{{ user.enabled }}</td>
+        @if (user.enabled) {
+          <td><a (click)="disableUser(user.username)" style="cursor: pointer;">Disable</a></td>
+        } @else {
+          <td><a (click)="enableUser(user.username)" style="cursor: pointer;">Enable</a></td>
+        }
       </tr>
     }
   </tbody>
 </table>
-

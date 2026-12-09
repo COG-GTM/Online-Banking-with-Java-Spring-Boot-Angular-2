@@ -1,46 +1,27 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+
+import { LOGGED_IN_KEY } from '../logged-in';
 import { LoginService } from '../login.service';
-import { Router } from '@angular/router';
 
 @Component({
-    selector: 'app-navbar',
-    templateUrl: './navbar.component.html',
-    styleUrls: ['./navbar.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-navbar',
+  imports: [RouterLink, RouterLinkActive],
+  templateUrl: './navbar.component.html',
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent {
+  private readonly loginService = inject(LoginService);
+  private readonly router = inject(Router);
 
-  loggedIn: boolean;
+  // Legacy rule kept: the menu hides only after an explicit logout (flag set to ''), not on a first visit.
+  readonly display = localStorage.getItem(LOGGED_IN_KEY) === '' ? 'none' : '';
 
-	constructor(private loginService: LoginService, private router : Router) {
-		if(localStorage.getItem('PortalAdminHasLoggedIn') == '') {
-			this.loggedIn = false;
-		} else {
-			this.loggedIn = true;
-		}
-	}
-
-	logout(){
-		this.loginService.logout().subscribe(
-			res => {
-				localStorage.setItem('PortalAdminHasLoggedIn', '');
-			},
-			err => console.log(err)
-			);
-		location.reload();
-		this.router.navigate(['/login']);
-	}
-
-	getDisplay() {
-    if(!this.loggedIn){
-      return "none";
-    } else {
-      return "";
-    }
+  logout() {
+    this.loginService.logout().subscribe({
+      next: () => localStorage.setItem(LOGGED_IN_KEY, ''),
+      error: (err) => console.log(err),
+    });
+    location.reload();
+    this.router.navigate(['/login']);
   }
-
-  ngOnInit() {
-  }
-
 }

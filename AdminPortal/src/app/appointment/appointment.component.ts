@@ -1,36 +1,31 @@
-import { Appointment } from '../models';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import {AppointmentService} from '../appointment.service';
+import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of } from 'rxjs';
 
+import { AppointmentService } from '../appointment.service';
+import { Appointment } from '../models';
 
 @Component({
-    selector: 'app-appointment',
-    templateUrl: './appointment.component.html',
-    styleUrls: ['./appointment.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-appointment',
+  imports: [DatePipe],
+  templateUrl: './appointment.component.html',
 })
-export class AppointmentComponent implements OnInit {
+export class AppointmentComponent {
+  private readonly appointmentService = inject(AppointmentService);
 
-  appointmentList: Appointment[];
+  readonly appointmentList = toSignal(
+    this.appointmentService.getAppointmentList().pipe(
+      catchError((error) => {
+        console.log(error);
+        return of([] as Appointment[]);
+      }),
+    ),
+    { initialValue: [] },
+  );
 
-	constructor(private appointmentService: AppointmentService) {
-		this.getAppointmentList();
-	}
-
-	getAppointmentList() {
-		this.appointmentService.getAppointmentList().subscribe(
-			res => {
-        		this.appointmentList = res;
-      		},
-      		error => console.log(error)
-		)
-	}	
-
-	confirmAppointment(id: number) {
-  		this.appointmentService.confirmAppointment(id).subscribe();
-  		location.reload();
-  	}
-
-ngOnInit() {}
+  confirmAppointment(id: number) {
+    this.appointmentService.confirmAppointment(id).subscribe();
+    location.reload();
+  }
 }

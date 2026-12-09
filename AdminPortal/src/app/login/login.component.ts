@@ -1,38 +1,29 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import {LoginService} from '../login.service';
+import { Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+import { LOGGED_IN_KEY } from '../logged-in';
+import { LoginService } from '../login.service';
 
 @Component({
-    selector: 'app-login',
-    templateUrl: './login.component.html',
-    styleUrls: ['./login.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-login',
+  imports: [FormsModule],
+  templateUrl: './login.component.html',
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent {
+  private readonly loginService = inject(LoginService);
 
-  loggedIn: boolean;
-  username: string;
-  password: string;
+  readonly loggedIn = signal(!!localStorage.getItem(LOGGED_IN_KEY));
+  readonly username = signal('');
+  readonly password = signal('');
 
-	constructor (private loginService: LoginService) {
-    if(localStorage.getItem('PortalAdminHasLoggedIn') == '' || localStorage.getItem('PortalAdminHasLoggedIn') == null) {
-      this.loggedIn = false;
-    } else {
-      this.loggedIn = true;
-    }
-  }
-  
   onSubmit() {
-  	this.loginService.sendCredential(this.username, this.password).subscribe(
-      res => {
-        this.loggedIn=true;
-        localStorage.setItem('PortalAdminHasLoggedIn', 'true');
+    this.loginService.sendCredential(this.username(), this.password()).subscribe({
+      next: () => {
+        this.loggedIn.set(true);
+        localStorage.setItem(LOGGED_IN_KEY, 'true');
         location.reload();
       },
-      err => console.log(err)
-    );
+      error: (err) => console.log(err),
+    });
   }
-
-  ngOnInit() {}
-
 }

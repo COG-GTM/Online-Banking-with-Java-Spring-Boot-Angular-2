@@ -1,37 +1,32 @@
-import { Transaction } from '../models';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import {UserService} from '../user.service';
-import { ActivatedRoute, Params } from '@angular/router';
+import { Component, inject, input } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of, switchMap } from 'rxjs';
 
+import { Transaction } from '../models';
+import { UserService } from '../user.service';
 
 @Component({
-    selector: 'app-savings-transaction',
-    templateUrl: './savings-transaction.component.html',
-    styleUrls: ['./savings-transaction.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-savings-transaction',
+  imports: [DatePipe],
+  templateUrl: './savings-transaction.component.html',
 })
-export class SavingsTransactionComponent implements OnInit {
+export class SavingsTransactionComponent {
+  private readonly userService = inject(UserService);
 
-  username:string;
-	savingsTransactionList: Transaction[];
+  readonly username = input.required<string>();
 
-	constructor(private route: ActivatedRoute, private userService: UserService) {
-		this.route.params.forEach((params: Params) => {
-     		this.username = params['username'];
-		});
-
-		this.getSavingsTransactionList();
-	}
-
-	getSavingsTransactionList() {
-		this.userService.getSavingsTransactionList(this.username).subscribe(
-			res => {
-        		this.savingsTransactionList = res;
-      		},
-      		error => console.log(error)
-		)
-	}
-
-	ngOnInit() {}
+  readonly savingsTransactionList = toSignal(
+    toObservable(this.username).pipe(
+      switchMap((username) =>
+        this.userService.getSavingsTransactionList(username).pipe(
+          catchError((error) => {
+            console.log(error);
+            return of([] as Transaction[]);
+          }),
+        ),
+      ),
+    ),
+    { initialValue: [] },
+  );
 }

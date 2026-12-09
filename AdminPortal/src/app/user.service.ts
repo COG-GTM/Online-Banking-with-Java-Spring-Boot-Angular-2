@@ -1,36 +1,31 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+
+import { environment } from '../environments/environment';
 import { Transaction, User } from './models';
 
-
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class UserService {
-
-  constructor (private http: HttpClient){}
+  private readonly http = inject(HttpClient);
+  private readonly api = `${environment.apiUrl}/api/user`;
 
   getUsers() {
-    let url = "http://localhost:8080/api/user/all";
-    return this.http.get<User[]>(url, { withCredentials: true });
+    return this.http.get<User[]>(`${this.api}/all`, { withCredentials: true });
   }
 
-   getPrimaryTransactionList(username: string) {
-     let url = "http://localhost:8080/api/user/primary/transaction?username="+username;
-    return this.http.get<Transaction[]>(url, { withCredentials: true });
-   }
+  getPrimaryTransactionList(username: string) {
+    return this.http.get<Transaction[]>(`${this.api}/primary/transaction`, { params: { username }, withCredentials: true });
+  }
 
-   getSavingsTransactionList(username: string) {
-     let url = "http://localhost:8080/api/user/savings/transaction?username="+username;
-    return this.http.get<Transaction[]>(url, { withCredentials: true });
-   }
+  getSavingsTransactionList(username: string) {
+    return this.http.get<Transaction[]>(`${this.api}/savings/transaction`, { params: { username }, withCredentials: true });
+  }
 
-   enableUser (username: string) {
-     let url = "http://localhost:8080/api/user/"+username+"/enable";
-     return this.http.get(url, { withCredentials: true, responseType: 'text' });
-   }
+  enableUser(username: string) {
+    return this.http.get(`${this.api}/${username}/enable`, { withCredentials: true, responseType: 'text' });
+  }
 
-   disableUser (username: string) {
-     let url = "http://localhost:8080/api/user/"+username+"/disable";
-     return this.http.get(url, { withCredentials: true, responseType: 'text' });
-   }
-
+  disableUser(username: string) {
+    return this.http.get(`${this.api}/${username}/disable`, { withCredentials: true, responseType: 'text' });
+  }
 }

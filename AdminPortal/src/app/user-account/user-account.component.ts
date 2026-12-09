@@ -1,52 +1,44 @@
-import { User } from '../models';
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { catchError, of } from 'rxjs';
+
+import { User } from '../models';
 import { UserService } from '../user.service';
 
 @Component({
-    selector: 'app-user-account',
-    templateUrl: './user-account.component.html',
-    styleUrls: ['./user-account.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+  selector: 'app-user-account',
+  templateUrl: './user-account.component.html',
 })
-export class UserAccountComponent implements OnInit {
+export class UserAccountComponent {
+  private readonly userService = inject(UserService);
+  private readonly router = inject(Router);
 
-  	userList: User[];
-	
-	constructor(private userService: UserService, private router: Router) {
-		this.getUsers();
-	}
+  readonly userList = toSignal(
+    this.userService.getUsers().pipe(
+      catchError((error) => {
+        console.log(error);
+        return of([] as User[]);
+      }),
+    ),
+    { initialValue: [] },
+  );
 
-	getUsers() {
-		this.userService.getUsers().subscribe(
-			res => {
-        		this.userList = res;
-      		},
-      		error => console.log(error)
-		)
-	}
-
-	onSelectPrimary(username: string) {
-    	this.router.navigate(['/primaryTransaction', username]);
-  	}	
-
-  	onSelectSavings(username: string) {
-    	this.router.navigate(['/savingsTransaction', username]);
-  	}	
-
-  	enableUser(username: string) {
-  		this.userService.enableUser(username).subscribe();
-  		location.reload();
-  	}
-
-  	disableUser(username: string) {
-  		this.userService.disableUser(username).subscribe();
-  		location.reload();
-  	}
-
-
-  ngOnInit() {
+  onSelectPrimary(username: string) {
+    this.router.navigate(['/primaryTransaction', username]);
   }
 
+  onSelectSavings(username: string) {
+    this.router.navigate(['/savingsTransaction', username]);
+  }
+
+  enableUser(username: string) {
+    this.userService.enableUser(username).subscribe();
+    location.reload();
+  }
+
+  disableUser(username: string) {
+    this.userService.disableUser(username).subscribe();
+    location.reload();
+  }
 }
