@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { User } from '../models';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from '../user.service';
 
@@ -6,11 +7,12 @@ import { UserService } from '../user.service';
     selector: 'app-user-account',
     templateUrl: './user-account.component.html',
     styleUrls: ['./user-account.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UserAccountComponent implements OnInit {
 
-  	userList: Object[];
+  	userList: User[];
 	
 	constructor(private userService: UserService, private router: Router) {
 		this.getUsers();

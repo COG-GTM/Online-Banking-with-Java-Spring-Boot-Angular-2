@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Transaction } from '../models';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {UserService} from '../user.service';
 import { ActivatedRoute, Params } from '@angular/router';
 
@@ -7,12 +8,13 @@ import { ActivatedRoute, Params } from '@angular/router';
     selector: 'app-savings-transaction',
     templateUrl: './savings-transaction.component.html',
     styleUrls: ['./savings-transaction.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SavingsTransactionComponent implements OnInit {
 
   username:string;
-	savingsTransactionList: Object[];
+	savingsTransactionList: Transaction[];
 
 	constructor(private route: ActivatedRoute, private userService: UserService) {
 		this.route.params.forEach((params: Params) => {

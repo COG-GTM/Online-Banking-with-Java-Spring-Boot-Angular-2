@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Appointment } from '../models';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {AppointmentService} from '../appointment.service';
 
 
@@ -6,11 +7,12 @@ import {AppointmentService} from '../appointment.service';
     selector: 'app-appointment',
     templateUrl: './appointment.component.html',
     styleUrls: ['./appointment.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppointmentComponent implements OnInit {
 
-  appointmentList: Object[];
+  appointmentList: Appointment[];
 
 	constructor(private appointmentService: AppointmentService) {
 		this.getAppointmentList();

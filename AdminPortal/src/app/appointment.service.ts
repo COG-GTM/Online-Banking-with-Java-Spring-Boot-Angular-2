@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Appointment } from './models';
 
 
 @Injectable()
@@ -9,7 +10,7 @@ export class AppointmentService {
 
   getAppointmentList() {
     let url = "http://localhost:8080/api/appointment/all";
-    return this.http.get<Object[]>(url, { withCredentials: true });
+    return this.http.get<Appointment[]>(url, { withCredentials: true });
   }
 
   confirmAppointment(id: number) {
