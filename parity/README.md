@@ -11,3 +11,5 @@ and the upgraded one (`upgraded`, default `http://localhost:4200`), both talking
 
 Global setup signs up throw-away users with random passwords and seeds transactions and appointments through the backend;
 it needs database access only to grant the admin role.
+
+Run it against a disposable database: the seeded users, transactions and appointments (and the admin role grant) are left in place, and screenshots capture whatever the lists contain.

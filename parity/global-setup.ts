@@ -1,6 +1,7 @@
 import { request } from '@playwright/test';
 import { randomBytes } from 'node:crypto';
-import { writeFileSync } from 'node:fs';
+import { rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { connect } from './db';
 import { RUN_FILE, type RunData } from './run';
 
@@ -28,6 +29,7 @@ async function asUser(username: string, password: string, steps: (post: (path: s
 }
 
 export default async function globalSetup() {
+  rmSync(join(__dirname, 'screenshots'), { recursive: true, force: true });
   const stamp = Date.now().toString(36);
   const pw = () => randomBytes(12).toString('base64url');
   const run: RunData = {
