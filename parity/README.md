@@ -5,7 +5,7 @@ and the upgraded one (`upgraded`, default `http://localhost:4200`), both talking
 
 1. Start MySQL and `UserFront`, allowing both origins: `--cors.allowed-origins=http://localhost:4200,http://localhost:4000`.
 2. Serve the legacy AdminPortal (from the pre-upgrade commit, Node 12) on `:4000` and the current one on `:4200`.
-3. `npm ci && npx playwright install chromium`
+3. On Node 20 or newer (Playwright and `compare.mjs` need it): `npm ci && npx playwright install chromium`
 4. `PARITY_DB_PASSWORD=... [PARITY_DB_HOST/PORT/USER/NAME=...] npm test`
 5. `npm run compare` writes side-by-side screenshots and pixel diffs to `screenshots/diff/` and `screenshots/report.md`.
    Compare needs both projects from one `npm test` run: every run seeds fresh users and clears `screenshots/`, so
