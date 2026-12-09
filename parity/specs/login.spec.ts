@@ -1,8 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { loadRun } from '../run';
+import { loadRun, type RunData } from '../run';
 import { shot, signIn } from './helpers';
 
-const run = loadRun();
+// Read after global setup has written the run file; test listing loads specs before it runs.
+let run: RunData;
+test.beforeAll(() => {
+  run = loadRun();
+});
 
 test('root redirects to the login form', async ({ page }, testInfo) => {
   await page.goto('/');

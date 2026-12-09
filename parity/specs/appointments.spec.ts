@@ -1,9 +1,13 @@
 import { expect, test } from '@playwright/test';
 import { connect } from '../db';
-import { loadRun } from '../run';
+import { loadRun, type RunData } from '../run';
 import { rowFor, shot, signIn } from './helpers';
 
-const run = loadRun();
+// Read after global setup has written the run file; test listing loads specs before it runs.
+let run: RunData;
+test.beforeAll(() => {
+  run = loadRun();
+});
 const descFor = (project: string) => `parity appointment ${project} ${run.stamp}`;
 
 test.beforeEach(async ({ page }) => {
