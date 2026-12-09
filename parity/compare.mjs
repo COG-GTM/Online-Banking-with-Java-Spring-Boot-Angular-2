@@ -2,10 +2,11 @@
 // screenshots/diff/<name>.png (baseline | upgraded | diff side by side) plus screenshots/report.md.
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
-const root = join(import.meta.dirname, 'screenshots');
+const root = fileURLToPath(new URL('./screenshots', import.meta.url));
 const outDir = join(root, 'diff');
 mkdirSync(outDir, { recursive: true });
 
