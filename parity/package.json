@@ -1,0 +1,16 @@
+{
+  "name": "adminportal-parity",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:baseline": "playwright test --project=baseline",
+    "test:upgraded": "playwright test --project=upgraded",
+    "compare": "node compare.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "mysql2": "3.15.3",
+    "pixelmatch": "7.1.0",
+    "pngjs": "7.0.0"
+  }
+}
