@@ -1,20 +1,19 @@
-import { Injectable } from '@angular/core';
-import {Http, Headers} from '@angular/http';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 
+import { environment } from '../environments/environment';
+import { Appointment } from './models';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AppointmentService {
-
-  constructor (private http:Http){}
+  private readonly http = inject(HttpClient);
+  private readonly api = `${environment.apiUrl}/api/appointment`;
 
   getAppointmentList() {
-    let url = "http://localhost:8080/api/appointment/all";
-    return this.http.get(url, { withCredentials: true });
+    return this.http.get<Appointment[]>(`${this.api}/all`, { withCredentials: true });
   }
 
   confirmAppointment(id: number) {
-    let url = "http://localhost:8080/api/appointment/"+id+"/confirm";
-    return this.http.get(url, { withCredentials: true });
+    return this.http.get(`${this.api}/${id}/confirm`, { withCredentials: true, responseType: 'text' });
   }
-
 }
