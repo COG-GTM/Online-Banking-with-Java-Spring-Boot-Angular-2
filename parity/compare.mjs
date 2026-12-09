@@ -17,8 +17,10 @@ const pad = (img, w, h) => {
 };
 
 const rows = [];
-for (const name of readdirSync(join(root, 'baseline')).filter((f) => f.endsWith('.png')).sort()) {
+const pngs = (side) => (existsSync(join(root, side)) ? readdirSync(join(root, side)).filter((f) => f.endsWith('.png')) : []);
+for (const name of [...new Set([...pngs('baseline'), ...pngs('upgraded')])].sort()) {
   const upgradedPath = join(root, 'upgraded', name);
+  if (!existsSync(join(root, 'baseline', name))) { rows.push(`| ${name} | missing in baseline | |`); continue; }
   if (!existsSync(upgradedPath)) { rows.push(`| ${name} | missing in upgraded | |`); continue; }
   const a = PNG.sync.read(readFileSync(join(root, 'baseline', name)));
   const b = PNG.sync.read(readFileSync(upgradedPath));
