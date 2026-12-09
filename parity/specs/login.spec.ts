@@ -11,6 +11,8 @@ test.beforeAll(() => {
 test('root redirects to the login form', async ({ page }, testInfo) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/login$/);
+  const major = { baseline: '4', upgraded: '22' }[testInfo.project.name];
+  await expect(page.locator('app-root')).toHaveAttribute('ng-version', new RegExp(`^${major}\\.`));
   await expect(page.getByRole('heading', { name: 'Please login' })).toBeVisible();
   await expect(page.getByPlaceholder('Username')).toBeEditable();
   await expect(page.getByPlaceholder('Password')).toBeEditable();
