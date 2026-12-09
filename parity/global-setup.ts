@@ -40,7 +40,9 @@ export default async function globalSetup() {
   };
 
   const db = await connect();
-  await db.query("INSERT IGNORE INTO role (role_id, name) VALUES (1, 'ROLE_USER'), (2, 'ROLE_ADMIN')");
+  for (const [id, name] of [[1, 'ROLE_USER'], [2, 'ROLE_ADMIN']] as const) {
+    await db.query('INSERT IGNORE INTO role (role_id, name) SELECT ?, ? FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM role WHERE name = ?)', [id, name, name]);
+  }
 
   await signup(run.admin.username, run.admin.password, 'Parity', 'Admin');
   for (const [project, c] of Object.entries(run.customers)) {
@@ -58,7 +60,7 @@ export default async function globalSetup() {
   }
 
   await db.query(
-    'INSERT INTO user_role (role_id, user_id) SELECT 2, user_id FROM user WHERE username = ?',
+    "INSERT INTO user_role (role_id, user_id) SELECT r.role_id, u.user_id FROM role r, user u WHERE r.name = 'ROLE_ADMIN' AND u.username = ?",
     [run.admin.username],
   );
   await db.end();
