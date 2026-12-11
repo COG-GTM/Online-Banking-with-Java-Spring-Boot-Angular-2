@@ -33,6 +33,9 @@ public final class AmountValidator {
 		if (value.signum() <= 0) {
 			throw new InvalidAmountException("Amount must be greater than zero");
 		}
+		if (Math.abs((long) value.scale()) > MAX_INPUT_LENGTH) {
+			throw new InvalidAmountException("Amount is out of range");
+		}
 		if (value.stripTrailingZeros().scale() > MAX_SCALE || value.precision() - value.scale() > MAX_INTEGER_DIGITS) {
 			throw new InvalidAmountException("Amount is out of range");
 		}

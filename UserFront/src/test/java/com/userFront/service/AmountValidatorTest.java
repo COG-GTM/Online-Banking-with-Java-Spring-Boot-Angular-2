@@ -21,7 +21,7 @@ public class AmountValidatorTest {
 	@Test
 	public void rejectsMissingNonNumericZeroNegativeSubCentAndOversizedAmounts() {
 		String[] invalid = { null, "", "abc", "NaN", "Infinity", "0", "0.00", "-0.01", "-1000000", "0.005",
-				"1E+18", "12345678901234.56" };
+				"1E+18", "12345678901234.56", "1E+2147483647", "1E-2147483647", "1E-2147483648" };
 		for (String amount : invalid) {
 			try {
 				AmountValidator.requireValidAmount(amount);
