@@ -128,6 +128,7 @@ public class TransactionServiceImpl implements TransactionService {
     
     @Transactional
     public void toSomeoneElseTransfer(Recipient recipient, String accountType, String amount, PrimaryAccount primaryAccount, SavingsAccount savingsAccount) {
+        AmountValidator.requireValidAmount(amount);
         if (accountType.equalsIgnoreCase("Primary")) {
             BigDecimal transferAmount = AmountValidator.requireValidDebit(amount, primaryAccount.getAccountBalance());
             primaryAccount.setAccountBalance(primaryAccount.getAccountBalance().subtract(transferAmount));

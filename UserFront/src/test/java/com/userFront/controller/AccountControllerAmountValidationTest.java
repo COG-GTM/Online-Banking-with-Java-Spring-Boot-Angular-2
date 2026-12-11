@@ -94,6 +94,13 @@ public class AccountControllerAmountValidationTest {
 	}
 
 	@Test
+	public void negativeWithdrawFromUnknownAccountTypeIsRejected() throws Exception {
+		mockMvc.perform(post("/account/withdraw").principal(principal)
+				.param("accountType", "Checking").param("amount", "-5"))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
 	public void negativeDepositIsRejectedAndDoesNotDebitTheAccount() throws Exception {
 		mockMvc.perform(post("/account/deposit").principal(principal)
 				.param("accountType", "Primary").param("amount", "-50"))

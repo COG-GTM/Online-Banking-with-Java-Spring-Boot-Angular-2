@@ -85,6 +85,7 @@ public class AccountServiceImpl implements AccountService {
     
     @Transactional
     public void withdraw(String accountType, String amount, Principal principal) {
+        AmountValidator.requireValidAmount(amount);
         User user = userService.findByUsername(principal.getName());
 
         if (accountType.equalsIgnoreCase("Primary")) {

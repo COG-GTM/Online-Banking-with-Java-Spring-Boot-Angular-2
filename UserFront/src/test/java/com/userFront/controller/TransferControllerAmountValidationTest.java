@@ -123,6 +123,16 @@ public class TransferControllerAmountValidationTest {
 	}
 
 	@Test
+	public void negativeTransferToSomeoneElseFromUnknownAccountTypeIsRejected() throws Exception {
+		mockMvc.perform(post("/transfer/toSomeoneElse").principal(principal)
+				.param("recipientName", "bob").param("accountType", "Checking")
+				.param("amount", "-5"))
+				.andExpect(status().isBadRequest());
+
+		assertBalancesUnchanged();
+	}
+
+	@Test
 	public void subCentTransferIsRejected() throws Exception {
 		mockMvc.perform(post("/transfer/betweenAccounts").principal(principal)
 				.param("transferFrom", "Primary").param("transferTo", "Savings").param("amount", "0.005"))
