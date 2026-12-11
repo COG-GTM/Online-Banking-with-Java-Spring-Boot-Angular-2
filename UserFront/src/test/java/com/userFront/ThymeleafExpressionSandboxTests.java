@@ -1,6 +1,7 @@
 package com.userFront;
 
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -42,6 +43,14 @@ public class ThymeleafExpressionSandboxTests {
     public void clearMarker() {
         System.clearProperty(MARKER);
         SpringProperties.setProperty(MARKER, null);
+    }
+
+    @Test
+    public void probeTemplateEvaluatesExpressions() {
+        Context context = new Context();
+        context.setVariable("expression", "'probe-' + 'ok'");
+
+        assertTrue(templateEngine.process("expression-probe", context).contains("probe-ok"));
     }
 
     @ParameterizedTest
