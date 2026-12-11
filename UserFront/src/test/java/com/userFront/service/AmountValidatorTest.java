@@ -14,12 +14,14 @@ public class AmountValidatorTest {
 		assertThat(AmountValidator.requireValidAmount("0.01")).isEqualByComparingTo("0.01");
 		assertThat(AmountValidator.requireValidAmount(" 25.50 ")).isEqualByComparingTo("25.50");
 		assertThat(AmountValidator.requireValidAmount("10.000")).isEqualByComparingTo("10");
+		BigDecimal largest = AmountValidator.requireValidAmount("9999999999999.99");
+		assertThat(BigDecimal.valueOf(largest.doubleValue())).isEqualByComparingTo(largest);
 	}
 
 	@Test
 	public void rejectsMissingNonNumericZeroNegativeSubCentAndOversizedAmounts() {
 		String[] invalid = { null, "", "abc", "NaN", "Infinity", "0", "0.00", "-0.01", "-1000000", "0.005",
-				"1E+18", "123456789012345678" };
+				"1E+18", "12345678901234.56" };
 		for (String amount : invalid) {
 			try {
 				AmountValidator.requireValidAmount(amount);

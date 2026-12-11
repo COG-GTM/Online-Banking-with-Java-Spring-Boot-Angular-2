@@ -4,12 +4,13 @@ import java.math.BigDecimal;
 
 /**
  * Server-side check for every user-supplied money amount, run before any balance arithmetic.
- * Limits match the default DECIMAL(19,2) balance columns so stored values are never rounded.
+ * At most 2 decimals and 13 integer digits, so the amount fits the DECIMAL(19,2) balance columns
+ * and the double transaction-history amount without losing cents.
  */
 public final class AmountValidator {
 
 	private static final int MAX_SCALE = 2;
-	private static final int MAX_INTEGER_DIGITS = 17;
+	private static final int MAX_INTEGER_DIGITS = 13;
 	private static final int MAX_INPUT_LENGTH = 32;
 
 	private AmountValidator() {
