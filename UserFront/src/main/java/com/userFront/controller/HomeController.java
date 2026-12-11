@@ -16,6 +16,7 @@ import com.userFront.domain.PrimaryAccount;
 import com.userFront.domain.SavingsAccount;
 import com.userFront.domain.User;
 import com.userFront.domain.security.UserRole;
+import com.userFront.dto.SignupForm;
 import com.userFront.service.UserService;
 
 @Controller
@@ -39,15 +40,14 @@ public class HomeController {
 
 	@RequestMapping(value = "/signup", method = RequestMethod.GET)
 	public String signup(Model model) {
-		User user = new User();
-
-		model.addAttribute("user", user);
+		model.addAttribute("user", new SignupForm());
 
 		return "signup";
 	}
 
 	@RequestMapping(value = "/signup", method = RequestMethod.POST)
-	public String signupPost(@ModelAttribute("user") User user, Model model) {
+	public String signupPost(@ModelAttribute("user") SignupForm signupForm, Model model) {
+		User user = signupForm.toNewUser();
 
 		if (userService.checkUserExists(user.getUsername(), user.getEmail())) {
 
