@@ -10,6 +10,7 @@ public final class AmountValidator {
 
 	private static final int MAX_SCALE = 2;
 	private static final int MAX_INTEGER_DIGITS = 17;
+	private static final int MAX_INPUT_LENGTH = 32;
 
 	private AmountValidator() {
 	}
@@ -18,9 +19,13 @@ public final class AmountValidator {
 		if (amount == null) {
 			throw new InvalidAmountException("Amount is required");
 		}
+		String trimmed = amount.trim();
+		if (trimmed.length() > MAX_INPUT_LENGTH) {
+			throw new InvalidAmountException("Amount is out of range");
+		}
 		BigDecimal value;
 		try {
-			value = new BigDecimal(amount.trim());
+			value = new BigDecimal(trimmed);
 		} catch (NumberFormatException e) {
 			throw new InvalidAmountException("Amount must be a number");
 		}

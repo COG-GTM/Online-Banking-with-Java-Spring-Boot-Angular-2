@@ -31,6 +31,21 @@ public class AmountValidatorTest {
 	}
 
 	@Test
+	public void rejectsOverlongInputBeforeParsing() {
+		StringBuilder longAmount = new StringBuilder("1");
+		for (int i = 0; i < 100000; i++) {
+			longAmount.append('0');
+		}
+		longAmount.append("E-100000");
+		try {
+			AmountValidator.requireValidAmount(longAmount.toString());
+			fail("Expected overlong amount to be rejected");
+		} catch (InvalidAmountException expected) {
+			assertThat(expected).hasMessage("Amount is out of range");
+		}
+	}
+
+	@Test
 	public void debitMustBeCoveredBySourceBalance() {
 		assertThat(AmountValidator.requireValidDebit("100.00", new BigDecimal("100.00"))).isEqualByComparingTo("100");
 		try {
