@@ -12,7 +12,7 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. `ng build` produces a production build by default; serve `dist/browser/` (it contains `index.html`) as the document root.
+Run `ng build` to build the project. `ng build` produces a production build by default; serve `dist/browser/` (it contains `index.html`) as the document root and fall back to `index.html` for unknown paths so app routes such as `/login` survive a reload.
 
 ## Running unit tests
 
