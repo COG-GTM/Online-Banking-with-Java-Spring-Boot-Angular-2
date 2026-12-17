@@ -1,7 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { LoginService } from '../login.service';
 import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { catchError, of, throwError } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -25,13 +26,17 @@ export class NavbarComponent {
 	}
 
 	logout(){
-		// The backend invalidates the session before its logout redirect, which can end in an error response.
+		// The backend invalidates the session before its logout redirect, which can end in an HTTP error;
+		// only a network failure (status 0) means the logout never reached the server.
 		this.loginService.logout().pipe(
-			finalize(() => {
+			catchError((err: HttpErrorResponse) => err.status === 0 ? throwError(() => err) : of(''))
+		).subscribe({
+			next: () => {
 				localStorage.setItem('PortalAdminHasLoggedIn', '');
 				this.router.navigate(['/login']).then(() => location.reload());
-			})
-		).subscribe({ error: err => console.log(err) });
+			},
+			error: err => console.log(err)
+		});
 	}
 
 	getDisplay() {
