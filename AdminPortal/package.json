@@ -45,5 +45,51 @@
     "ts-node": "~3.0.4",
     "tslint": "~5.3.2",
     "typescript": "~2.3.3"
+  },
+  "overrides": {
+    "node-sass": {
+      "cross-spawn": "^6.0.6"
+    },
+    "idtoken-verifier": {
+      "crypto-js": "^4.2.0"
+    },
+    "sockjs-client": {
+      "eventsource": "^1.1.2"
+    },
+    "request": {
+      "form-data": "^2.5.6",
+      "hawk": "^9.0.1"
+    },
+    "directory-encoder": {
+      "handlebars": "^4.7.7"
+    },
+    "saucelabs": {
+      "https-proxy-agent": "^2.2.4"
+    },
+    "html-webpack-plugin": {
+      "loader-utils": "^1.4.2"
+    },
+    "istanbul-instrumenter-loader": {
+      "loader-utils": "^1.4.2"
+    },
+    "webpack": {
+      "loader-utils": "^1.4.2",
+      "json5": "^1.0.2"
+    },
+    "karma": {
+      "lodash": "^4.17.21",
+      "socket.io": "^2.5.1"
+    },
+    "optimist": {
+      "minimist": "^0.2.4"
+    },
+    "websocket-driver": "^0.8.3",
+    "img-stats": {
+      "xmldom": "npm:@xmldom/xmldom@^0.8.15"
+    },
+    "expand-braces": {
+      "braces": "^3.0.3"
+    },
+    "postcss@6": "^8.5.6"
   }
 }
