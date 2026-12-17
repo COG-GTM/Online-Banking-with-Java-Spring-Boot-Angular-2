@@ -1,17 +1,21 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { LoginService } from '../login.service';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   templateUrl: './navbar.component.html',
+  standalone: false,
   styleUrls: ['./navbar.component.css']
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent {
+  private loginService = inject(LoginService);
+  private router = inject(Router);
+
 
   loggedIn: boolean;
 
-	constructor(private loginService: LoginService, private router : Router) {
+	constructor() {
 		if(localStorage.getItem('PortalAdminHasLoggedIn') == '') {
 			this.loggedIn = false;
 		} else {
@@ -20,14 +24,13 @@ export class NavbarComponent implements OnInit {
 	}
 
 	logout(){
-		this.loginService.logout().subscribe(
-			res => {
+		this.loginService.logout().subscribe({
+			next: () => {
 				localStorage.setItem('PortalAdminHasLoggedIn', '');
+				this.router.navigate(['/login']).then(() => location.reload());
 			},
-			err => console.log(err)
-			);
-		location.reload();
-		this.router.navigate(['/login']);
+			error: err => console.log(err)
+		});
 	}
 
 	getDisplay() {
@@ -36,9 +39,6 @@ export class NavbarComponent implements OnInit {
     } else {
       return "";
     }
-  }
-
-  ngOnInit() {
   }
 
 }

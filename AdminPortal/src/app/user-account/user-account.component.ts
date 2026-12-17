@@ -1,24 +1,29 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from '../user.service';
+import { User } from '../models';
 
 @Component({
   selector: 'app-user-account',
   templateUrl: './user-account.component.html',
+  standalone: false,
   styleUrls: ['./user-account.component.css']
 })
-export class UserAccountComponent implements OnInit {
+export class UserAccountComponent {
+  	private userService = inject(UserService);
+  	private router = inject(Router);
 
-  	userList: Object[];
+
+  	userList = signal<User[]>([]);
 	
-	constructor(private userService: UserService, private router: Router) {
+	constructor() {
 		this.getUsers();
 	}
 
 	getUsers() {
 		this.userService.getUsers().subscribe(
 			res => {
-        		this.userList = JSON.parse(JSON.parse(JSON.stringify(res))._body);
+        		this.userList.set(res);
       		},
       		error => console.log(error)
 		)
@@ -33,17 +38,18 @@ export class UserAccountComponent implements OnInit {
   	}	
 
   	enableUser(username: string) {
-  		this.userService.enableUser(username).subscribe();
-  		location.reload();
+  		this.userService.enableUser(username).subscribe({
+  			next: () => location.reload(),
+  			error: error => console.log(error)
+  		});
   	}
 
   	disableUser(username: string) {
-  		this.userService.disableUser(username).subscribe();
-  		location.reload();
+  		this.userService.disableUser(username).subscribe({
+  			next: () => location.reload(),
+  			error: error => console.log(error)
+  		});
   	}
 
-
-  ngOnInit() {
-  }
 
 }
