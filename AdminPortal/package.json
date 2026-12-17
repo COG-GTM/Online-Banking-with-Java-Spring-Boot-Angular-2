@@ -47,6 +47,9 @@
     "typescript": "~2.3.3"
   },
   "overrides": {
+    "@angular/cli": {
+      "istanbul-instrumenter-loader": "^3.0.1"
+    },
     "node-sass": {
       "cross-spawn": "^6.0.6"
     },
@@ -67,9 +70,6 @@
       "https-proxy-agent": "^2.2.4"
     },
     "html-webpack-plugin": {
-      "loader-utils": "^1.4.2"
-    },
-    "istanbul-instrumenter-loader": {
       "loader-utils": "^1.4.2"
     },
     "webpack": {
