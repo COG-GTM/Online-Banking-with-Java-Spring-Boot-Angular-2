@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {AppointmentService} from '../appointment.service';
 import { Appointment } from '../models';
 
@@ -13,7 +13,7 @@ export class AppointmentComponent {
   private appointmentService = inject(AppointmentService);
 
 
-  appointmentList: Appointment[] = [];
+  appointmentList = signal<Appointment[]>([]);
 
 	constructor() {
 		this.getAppointmentList();
@@ -22,15 +22,17 @@ export class AppointmentComponent {
 	getAppointmentList() {
 		this.appointmentService.getAppointmentList().subscribe(
 			res => {
-        		this.appointmentList = res;
+        		this.appointmentList.set(res);
       		},
       		error => console.log(error)
 		)
 	}	
 
 	confirmAppointment(id: number) {
-  		this.appointmentService.confirmAppointment(id).subscribe();
-  		location.reload();
+  		this.appointmentService.confirmAppointment(id).subscribe({
+  			next: () => location.reload(),
+  			error: error => console.log(error)
+  		});
   	}
 
 }

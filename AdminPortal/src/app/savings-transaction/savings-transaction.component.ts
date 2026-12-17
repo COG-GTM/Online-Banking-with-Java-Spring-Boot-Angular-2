@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {UserService} from '../user.service';
 import { Transaction } from '../models';
 import { ActivatedRoute, Params } from '@angular/router';
@@ -16,7 +16,7 @@ export class SavingsTransactionComponent {
 
 
   username: string = '';
-	savingsTransactionList: Transaction[] = [];
+	savingsTransactionList = signal<Transaction[]>([]);
 
 	constructor() {
 		this.route.params.subscribe((params: Params) => {
@@ -29,7 +29,7 @@ export class SavingsTransactionComponent {
 	getSavingsTransactionList() {
 		this.userService.getSavingsTransactionList(this.username).subscribe(
 			res => {
-        		this.savingsTransactionList = res;
+        		this.savingsTransactionList.set(res);
       		},
       		error => console.log(error)
 		)

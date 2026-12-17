@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { LoginService } from '../login.service';
 import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-navbar',
@@ -24,14 +25,13 @@ export class NavbarComponent {
 	}
 
 	logout(){
-		this.loginService.logout().subscribe(
-			() => {
+		// The backend invalidates the session before its logout redirect, which can end in an error response.
+		this.loginService.logout().pipe(
+			finalize(() => {
 				localStorage.setItem('PortalAdminHasLoggedIn', '');
-			},
-			err => console.log(err)
-			);
-		location.reload();
-		this.router.navigate(['/login']);
+				this.router.navigate(['/login']).then(() => location.reload());
+			})
+		).subscribe({ error: err => console.log(err) });
 	}
 
 	getDisplay() {
