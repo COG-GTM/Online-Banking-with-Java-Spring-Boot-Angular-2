@@ -26,7 +26,7 @@ export class NavbarComponent {
 	}
 
 	logout(){
-		// The backend invalidates the session before its logout redirect, which can end in an HTTP error;
+		// The backend invalidates the session before redirecting, so an HTTP error on the redirect target still means logged out;
 		// only a network failure (status 0) means the logout never reached the server.
 		this.loginService.logout().pipe(
 			catchError((err: HttpErrorResponse) => err.status === 0 ? throwError(() => err) : of(''))
