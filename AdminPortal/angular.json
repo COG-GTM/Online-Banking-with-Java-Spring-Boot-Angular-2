@@ -70,7 +70,8 @@
               { "glob": "favicon.ico", "input": "src", "output": "/" }
             ],
             "styles": ["src/assets/css/bootstrap.min.css", "src/styles.css"],
-            "scripts": []
+            "scripts": [],
+            "karmaConfig": "karma.conf.js"
           }
         },
         "lint": {
