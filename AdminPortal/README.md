@@ -1,6 +1,6 @@
 # AdminPortal
 
-This project uses [Angular CLI](https://github.com/angular/angular-cli) 22 and requires Node.js `^22.22.3 || ^24.15.0`.
+This project uses [Angular CLI](https://github.com/angular/angular-cli) 22 and requires Node.js `^22.22.3 || ^24.15.0 || >=26.0.0`.
 
 ## Development server
 
@@ -12,7 +12,7 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. `ng build` produces a production build by default.
+Run `ng build` to build the project. `ng build` produces a production build by default; serve `dist/browser/` (it contains `index.html`) as the document root.
 
 ## Running unit tests
 
