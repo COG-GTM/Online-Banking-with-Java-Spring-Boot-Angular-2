@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule, provideZoneChangeDetection } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
 import { routing } from './app.routing';
@@ -35,7 +35,6 @@ import { AppointmentService } from './appointment.service';
     routing
   ],
   providers: [
-    provideZoneChangeDetection(),
     provideHttpClient(),
     LoginService,
     UserService,
