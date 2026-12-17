@@ -1,19 +1,24 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {UserService} from '../user.service';
+import { Transaction } from '../models';
 import { ActivatedRoute, Params } from '@angular/router';
 
 @Component({
   selector: 'app-primary-transaction',
   templateUrl: './primary-transaction.component.html',
+  standalone: false,
   styleUrls: ['./primary-transaction.component.css']
 })
-export class PrimaryTransactionComponent implements OnInit {
+export class PrimaryTransactionComponent {
+  private route = inject(ActivatedRoute);
+  private userService = inject(UserService);
 
-  username:string;
-	primaryTransactionList: Object[];
 
-	constructor(private route: ActivatedRoute, private userService: UserService) {
-		this.route.params.forEach((params: Params) => {
+  username: string = '';
+	primaryTransactionList: Transaction[] = [];
+
+	constructor() {
+		this.route.params.subscribe((params: Params) => {
      		this.username = params['username'];
 		});
 
@@ -23,13 +28,10 @@ export class PrimaryTransactionComponent implements OnInit {
 	getPrimaryTransactionList() {
 		this.userService.getPrimaryTransactionList(this.username).subscribe(
 			res => {
-				console.log(JSON.parse(JSON.stringify(res))._body);
-        		this.primaryTransactionList = JSON.parse(JSON.parse(JSON.stringify(res))._body);
+        		this.primaryTransactionList = res;
       		},
       		error => console.log(error)
 		)
 	}
-
-	ngOnInit() {}
 
 }

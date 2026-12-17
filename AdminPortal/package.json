@@ -7,89 +7,42 @@
     "start": "ng serve",
     "build": "ng build",
     "test": "ng test",
-    "lint": "ng lint",
-    "e2e": "ng e2e"
+    "lint": "ng lint"
   },
   "private": true,
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "dependencies": {
-    "@angular/animations": "^4.0.0",
-    "@angular/common": "^4.0.0",
-    "@angular/compiler": "^4.0.0",
-    "@angular/core": "^4.0.0",
-    "@angular/forms": "^4.0.0",
-    "@angular/http": "^4.0.0",
-    "@angular/platform-browser": "^4.0.0",
-    "@angular/platform-browser-dynamic": "^4.0.0",
-    "@angular/router": "^4.0.0",
-    "auth0-js": "^8.8.0",
-    "core-js": "^2.4.1",
-    "rxjs": "^5.1.0",
-    "zone.js": "^0.8.4"
+    "@angular/animations": "~22.3.4",
+    "@angular/common": "~22.3.4",
+    "@angular/compiler": "~22.3.4",
+    "@angular/core": "~22.3.4",
+    "@angular/forms": "~22.3.4",
+    "@angular/platform-browser": "~22.3.4",
+    "@angular/platform-browser-dynamic": "~22.3.4",
+    "@angular/router": "~22.3.4",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1",
+    "zone.js": "~0.16.0"
   },
   "devDependencies": {
-    "@angular/cli": "1.1.2",
-    "@angular/compiler-cli": "^4.0.0",
-    "@angular/language-service": "^4.0.0",
-    "@types/jasmine": "2.5.45",
-    "@types/node": "~6.0.60",
-    "codelyzer": "~3.0.1",
-    "jasmine-core": "~2.6.2",
-    "jasmine-spec-reporter": "~4.1.0",
-    "karma": "~1.7.0",
-    "karma-chrome-launcher": "~2.1.1",
-    "karma-cli": "~1.0.1",
-    "karma-jasmine": "~1.1.0",
-    "karma-jasmine-html-reporter": "^0.2.2",
-    "karma-coverage-istanbul-reporter": "^1.2.1",
-    "protractor": "~5.1.2",
-    "ts-node": "~3.0.4",
-    "tslint": "~5.3.2",
-    "typescript": "~2.3.3"
-  },
-  "overrides": {
-    "@angular/cli": {
-      "istanbul-instrumenter-loader": "^3.0.1"
-    },
-    "node-sass": {
-      "cross-spawn": "^6.0.6"
-    },
-    "idtoken-verifier": {
-      "crypto-js": "^4.2.0"
-    },
-    "sockjs-client": {
-      "eventsource": "^1.1.2"
-    },
-    "request": {
-      "form-data": "^2.5.6",
-      "hawk": "^9.0.1"
-    },
-    "directory-encoder": {
-      "handlebars": "^4.7.7"
-    },
-    "saucelabs": {
-      "https-proxy-agent": "^2.2.4"
-    },
-    "html-webpack-plugin": {
-      "loader-utils": "^1.4.2"
-    },
-    "webpack": {
-      "loader-utils": "^1.4.2",
-      "json5": "^1.0.2"
-    },
-    "karma": {
-      "lodash": "^4.17.21",
-      "socket.io": "^2.5.1"
-    },
-    "optimist": {
-      "minimist": "^0.2.4"
-    },
-    "websocket-driver": "^0.8.3",
-    "img-stats": {
-      "xmldom": "npm:@xmldom/xmldom@^0.8.15"
-    },
-    "expand-braces": {
-      "braces": "^3.0.3"
-    },
-    "postcss@6": "^8.5.6"
+    "@angular/build": "~22.3.2",
+    "@angular/cli": "~22.3.2",
+    "@angular/compiler-cli": "~22.3.4",
+    "@angular/language-service": "~22.3.4",
+    "@eslint/js": "^10.0.1",
+    "@types/jasmine": "~6.0.0",
+    "@types/node": "^26.6.12",
+    "angular-eslint": "~22.8.0",
+    "eslint": "^10.17.0",
+    "jasmine-core": "~6.3.0",
+    "karma": "~6.4.4",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.1",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.3.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   }
 }

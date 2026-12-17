@@ -1,19 +1,21 @@
-import { Component, OnInit } from '@angular/core';
-import {Observable}  from 'rxjs/Observable';
+import { Component, inject } from '@angular/core';
 import {LoginService} from '../login.service';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
+  standalone: false,
   styleUrls: ['./login.component.css']
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent {
+  private loginService = inject(LoginService);
+
 
   loggedIn: boolean;
-  username: string;
-  password: string;
+  username: string = '';
+  password: string = '';
 
-	constructor (private loginService: LoginService) {
+	constructor () {
     if(localStorage.getItem('PortalAdminHasLoggedIn') == '' || localStorage.getItem('PortalAdminHasLoggedIn') == null) {
       this.loggedIn = false;
     } else {
@@ -23,7 +25,7 @@ export class LoginComponent implements OnInit {
   
   onSubmit() {
   	this.loginService.sendCredential(this.username, this.password).subscribe(
-      res => {
+      () => {
         this.loggedIn=true;
         localStorage.setItem('PortalAdminHasLoggedIn', 'true');
         location.reload();
@@ -31,7 +33,5 @@ export class LoginComponent implements OnInit {
       err => console.log(err)
     );
   }
-
-  ngOnInit() {}
 
 }
