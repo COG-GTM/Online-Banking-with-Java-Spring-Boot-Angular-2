@@ -31,6 +31,7 @@ describe('AppointmentComponent', () => {
   });
 
   it('renders the appointments returned by the API', () => {
+    fixture.detectChanges();
     httpMock.expectOne('http://localhost:8080/api/appointment/all').flush([
       { id: 3, date: '2017-06-01T10:00:00', location: 'HQ', description: 'Loan review', confirmed: false, user: { username: 'jdoe' } }
     ]);

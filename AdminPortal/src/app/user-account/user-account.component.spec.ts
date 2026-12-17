@@ -31,6 +31,7 @@ describe('UserAccountComponent', () => {
   });
 
   it('renders users returned by the API', () => {
+    fixture.detectChanges();
     httpMock.expectOne('http://localhost:8080/api/user/all').flush([
       { username: 'jdoe', firstName: 'Jane', lastName: 'Doe', email: 'jane@example.com', phone: '555', enabled: true,
         primaryAccount: { accountBalance: 1000 }, savingsAccount: { accountBalance: 500 } }
