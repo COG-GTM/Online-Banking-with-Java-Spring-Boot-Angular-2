@@ -12,9 +12,13 @@ import {
   platformBrowserDynamicTesting
 } from '@angular/platform-browser-dynamic/testing';
 
-// Unfortunately there's no typing for the `__karma__` variable. Just declare it as any.
-declare const __karma__: any;
-declare const require: any;
+declare const __karma__: { loaded: () => void; start: () => void };
+declare const require: {
+  context(path: string, deep?: boolean, filter?: RegExp): {
+    keys(): string[];
+    (id: string): {};
+  };
+};
 
 // Prevent Karma from running prematurely.
 __karma__.loaded = function () {};
