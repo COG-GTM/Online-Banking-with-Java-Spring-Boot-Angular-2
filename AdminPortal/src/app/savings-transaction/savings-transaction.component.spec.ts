@@ -31,6 +31,7 @@ describe('SavingsTransactionComponent', () => {
   });
 
   it('loads savings transactions', () => {
+    fixture.detectChanges();
     httpMock.expectOne(req => req.url.startsWith('http://localhost:8080/api/user/savings/transaction')).flush([
       { id: 1, date: '2017-06-02', description: 'Withdraw', type: 'Account', status: 'Finished', amount: 50, availableBalance: 950 }
     ]);

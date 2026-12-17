@@ -31,6 +31,7 @@ describe('PrimaryTransactionComponent', () => {
   });
 
   it('loads primary transactions', () => {
+    fixture.detectChanges();
     httpMock.expectOne(req => req.url.startsWith('http://localhost:8080/api/user/primary/transaction')).flush([
       { id: 1, date: '2017-06-01', description: 'Deposit', type: 'Account', status: 'Finished', amount: 100, availableBalance: 1100 }
     ]);
