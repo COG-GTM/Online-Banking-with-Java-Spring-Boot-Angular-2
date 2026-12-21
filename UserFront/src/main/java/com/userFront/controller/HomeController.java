@@ -49,6 +49,9 @@ public class HomeController {
 	@RequestMapping(value = "/signup", method = RequestMethod.POST)
 	public String signupPost(@ModelAttribute("user") User user, Model model) {
 
+		// Signup always creates a new user; never let the form choose an existing id.
+		user.setUserId(null);
+
 		if (userService.checkUserExists(user.getUsername(), user.getEmail())) {
 
 			if (userService.checkEmailExists(user.getEmail())) {
