@@ -15,6 +15,7 @@ import com.userFront.domain.PrimaryTransaction;
 import com.userFront.domain.SavingsAccount;
 import com.userFront.domain.SavingsTransaction;
 import com.userFront.domain.User;
+import com.userFront.exception.InvalidTransactionException;
 import com.userFront.service.AccountService;
 import com.userFront.service.TransactionService;
 import com.userFront.service.UserService;
@@ -69,8 +70,13 @@ public class AccountController {
 
 	@RequestMapping(value = "/deposit", method = RequestMethod.POST)
 	public String depositPOST(@ModelAttribute("amount") String amount,
-			@ModelAttribute("accountType") String accountType, Principal principal) {
-		accountService.deposit(accountType, Double.parseDouble(amount), principal);
+			@ModelAttribute("accountType") String accountType, Model model, Principal principal) {
+		try {
+			accountService.deposit(accountType, amount, principal);
+		} catch (InvalidTransactionException e) {
+			model.addAttribute("errorMessage", e.getMessage());
+			return "deposit";
+		}
 
 		return "redirect:/userFront";
 	}
@@ -85,8 +91,13 @@ public class AccountController {
 
 	@RequestMapping(value = "/withdraw", method = RequestMethod.POST)
 	public String withdrawPOST(@ModelAttribute("amount") String amount,
-			@ModelAttribute("accountType") String accountType, Principal principal) {
-		accountService.withdraw(accountType, Double.parseDouble(amount), principal);
+			@ModelAttribute("accountType") String accountType, Model model, Principal principal) {
+		try {
+			accountService.withdraw(accountType, amount, principal);
+		} catch (InvalidTransactionException e) {
+			model.addAttribute("errorMessage", e.getMessage());
+			return "withdraw";
+		}
 
 		return "redirect:/userFront";
 	}

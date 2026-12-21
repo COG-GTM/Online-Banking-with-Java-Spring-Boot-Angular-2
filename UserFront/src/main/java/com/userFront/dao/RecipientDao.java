@@ -5,11 +5,12 @@ import java.util.List;
 import org.springframework.data.repository.CrudRepository;
 
 import com.userFront.domain.Recipient;
+import com.userFront.domain.User;
 
 public interface RecipientDao extends CrudRepository<Recipient, Long> {
     List<Recipient> findAll();
 
-    Recipient findByName(String recipientName);
+    Recipient findFirstByNameAndUser(String recipientName, User user);
 
-    void deleteByName(String recipientName);
+    Long deleteByNameAndUser(String recipientName, User user);
 }

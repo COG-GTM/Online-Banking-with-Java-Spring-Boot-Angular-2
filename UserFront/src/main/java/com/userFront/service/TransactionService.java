@@ -23,15 +23,15 @@ public interface TransactionService {
 	void saveSavingsWithdrawTransaction(SavingsTransaction savingsTransaction);
 
 	void betweenAccountsTransfer(String transferFrom, String transferTo, String amount, PrimaryAccount primaryAccount,
-			SavingsAccount savingsAccount) throws Exception;
+			SavingsAccount savingsAccount);
 
 	List<Recipient> findRecipientList(Principal principal);
 
-	Recipient saveRecipient(Recipient recipient);
+	Recipient saveRecipient(Recipient recipient, Principal principal);
 
-	Recipient findRecipientByName(String recipientName);
+	Recipient findRecipientByName(String recipientName, Principal principal);
 
-	void deleteRecipientByName(String recipientName);
+	boolean deleteRecipientByName(String recipientName, Principal principal);
 	
 	void toSomeoneElseTransfer(Recipient recipient, String accountType, String amount, PrimaryAccount primaryAccount, SavingsAccount savingsAccount);
 	
