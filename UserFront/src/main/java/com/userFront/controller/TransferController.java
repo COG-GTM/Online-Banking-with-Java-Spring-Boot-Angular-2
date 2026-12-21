@@ -64,6 +64,10 @@ public class TransferController {
 
 	@RequestMapping(value = "/recipient/save", method = RequestMethod.POST)
 	public String recipientPost(@ModelAttribute("recipient") Recipient recipient, Principal principal) {
+		if (recipient.getId() != null && transactionService.findRecipientList(principal).stream()
+				.noneMatch(r -> recipient.getId().equals(r.getId()))) {
+			return "redirect:/transfer/recipient";
+		}
 
 		User user = userService.findByUsername(principal.getName());
 		recipient.setUser(user);
