@@ -14,6 +14,7 @@ import com.userFront.dao.PrimaryTransactionDao;
 import com.userFront.dao.RecipientDao;
 import com.userFront.dao.SavingsAccountDao;
 import com.userFront.dao.SavingsTransactionDao;
+import com.userFront.dao.UserDao;
 import com.userFront.domain.PrimaryAccount;
 import com.userFront.domain.PrimaryTransaction;
 import com.userFront.domain.Recipient;
@@ -21,13 +22,12 @@ import com.userFront.domain.SavingsAccount;
 import com.userFront.domain.SavingsTransaction;
 import com.userFront.domain.User;
 import com.userFront.service.TransactionService;
-import com.userFront.service.UserService;
 
 @Service
 public class TransactionServiceImpl implements TransactionService {
 
 	@Autowired
-	private UserService userService;
+	private UserDao userDao;
 
 	@Autowired
 	private PrimaryTransactionDao primaryTransactionDao;
@@ -45,14 +45,14 @@ public class TransactionServiceImpl implements TransactionService {
 	private RecipientDao recipientDao;
 
 	public List<PrimaryTransaction> findPrimaryTransactionList(String username) {
-		User user = userService.findByUsername(username);
+		User user = userDao.findByUsername(username);
 		List<PrimaryTransaction> primaryTransactionList = user.getPrimaryAccount().getPrimaryTransactionList();
 
 		return primaryTransactionList;
 	}
 
 	public List<SavingsTransaction> findSavingsTransactionList(String username) {
-		User user = userService.findByUsername(username);
+		User user = userDao.findByUsername(username);
 		List<SavingsTransaction> savingsTransactionList = user.getSavingsAccount().getSavingsTransactionList();
 
 		return savingsTransactionList;
