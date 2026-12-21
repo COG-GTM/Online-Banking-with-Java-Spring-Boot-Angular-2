@@ -25,12 +25,12 @@ export class UserService {
    }
 
    enableUser (username: string): Observable<string> {
-     const url = "http://localhost:8080/api/user/"+username+"/enable";
+     const url = "http://localhost:8080/api/user/"+encodeURIComponent(username)+"/enable";
      return this.http.post(url, null, { withCredentials: true, responseType: 'text' });
    }
 
    disableUser (username: string): Observable<string> {
-     const url = "http://localhost:8080/api/user/"+username+"/disable";
+     const url = "http://localhost:8080/api/user/"+encodeURIComponent(username)+"/disable";
      return this.http.post(url, null, { withCredentials: true, responseType: 'text' });
    }
 
