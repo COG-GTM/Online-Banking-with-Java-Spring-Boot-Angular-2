@@ -21,7 +21,7 @@ It is mainly used by Admin and it involves User Account and Appointment modules.
 
 **Back-end:** Java 17, Spring Boot 3.4, Spring Data, Spring Security 6, Hibernate 6, MySQL 8, Maven
 
-Run `UserFront` with database credentials from the environment: `DB_USERNAME=... DB_PASSWORD=... mvn spring-boot:run` (optional: `DB_URL`, `ADMIN_PORTAL_ORIGIN`).
+Run `UserFront` with database credentials from the environment: `cd UserFront && DB_USERNAME=... DB_PASSWORD=... ./mvnw spring-boot:run` (optional: `DB_URL`, `ADMIN_PORTAL_ORIGIN`).
 
 On a fresh database, seed the roles before the first signup: `INSERT INTO role (role_id, name) VALUES (1, 'ROLE_USER'), (2, 'ROLE_ADMIN');`
 
