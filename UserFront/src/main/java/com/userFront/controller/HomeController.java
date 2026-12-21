@@ -1,5 +1,6 @@
 package com.userFront.controller;
 
+import java.nio.charset.StandardCharsets;
 import java.security.Principal;
 import java.util.HashSet;
 import java.util.Set;
@@ -48,6 +49,12 @@ public class HomeController {
 
 	@RequestMapping(value = "/signup", method = RequestMethod.POST)
 	public String signupPost(@ModelAttribute("user") User user, Model model) {
+
+		// BCrypt only accepts up to 72 bytes.
+		if (user.getPassword() != null && user.getPassword().getBytes(StandardCharsets.UTF_8).length > 72) {
+			model.addAttribute("passwordTooLong", true);
+			return "signup";
+		}
 
 		if (userService.checkUserExists(user.getUsername(), user.getEmail())) {
 

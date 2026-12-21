@@ -86,7 +86,9 @@
 					</div>
 
 					<div class="form-group">
-						<label for="password" class="cols-sm-2 control-label">Password</label>
+						<label for="password" class="cols-sm-2 control-label">Password</label><span
+							class="bg-danger pull-right" th:if="${passwordTooLong}">Password
+							must be at most 72 bytes</span>
 						<div class="cols-sm-10">
 							<div class="input-group">
 								<span class="input-group-addon"><i
