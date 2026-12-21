@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.userFront.dao.RecipientDao;
 import com.userFront.domain.PrimaryAccount;
 import com.userFront.domain.Recipient;
 import com.userFront.domain.SavingsAccount;
@@ -28,6 +29,9 @@ public class TransferController {
 
 	@Autowired
 	private UserService userService;
+
+	@Autowired
+	private RecipientDao recipientDao;
 
 	@RequestMapping(value = "/betweenAccounts", method = RequestMethod.GET)
 	public String betweenAccounts(Model model) {
@@ -64,8 +68,8 @@ public class TransferController {
 
 	@RequestMapping(value = "/recipient/save", method = RequestMethod.POST)
 	public String recipientPost(@ModelAttribute("recipient") Recipient recipient, Principal principal) {
-		if (recipient.getId() != null && transactionService.findRecipientList(principal).stream()
-				.noneMatch(r -> recipient.getId().equals(r.getId()))) {
+		if (recipient.getId() != null
+				&& recipientDao.findByIdAndUserUsername(recipient.getId(), principal.getName()) == null) {
 			return "redirect:/transfer/recipient";
 		}
 
