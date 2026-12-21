@@ -34,6 +34,7 @@ describe('Service: Appointment', () => {
     service.confirmAppointment(7).subscribe();
 
     const req = httpMock.expectOne('http://localhost:8080/api/appointment/7/confirm');
+    expect(req.request.method).toBe('POST');
     expect(req.request.responseType).toBe('text');
     req.flush('');
   });

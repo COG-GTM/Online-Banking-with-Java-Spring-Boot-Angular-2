@@ -33,7 +33,7 @@ describe('Service: Login', () => {
     service.logout().subscribe();
 
     const req = httpMock.expectOne('http://localhost:8080/logout');
-    expect(req.request.method).toBe('GET');
+    expect(req.request.method).toBe('POST');
     req.flush('');
   });
 });

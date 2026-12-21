@@ -48,6 +48,8 @@ describe('Service: User', () => {
 
     const enableReq = httpMock.expectOne('http://localhost:8080/api/user/jdoe/enable');
     const disableReq = httpMock.expectOne('http://localhost:8080/api/user/jdoe/disable');
+    expect(enableReq.request.method).toBe('POST');
+    expect(disableReq.request.method).toBe('POST');
     expect(enableReq.request.withCredentials).toBe(true);
     expect(disableReq.request.responseType).toBe('text');
     enableReq.flush('ok');

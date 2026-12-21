@@ -16,7 +16,7 @@ export class AppointmentService {
 
   confirmAppointment(id: number): Observable<string> {
     const url = "http://localhost:8080/api/appointment/"+id+"/confirm";
-    return this.http.get(url, { withCredentials: true, responseType: 'text' });
+    return this.http.post(url, null, { withCredentials: true, responseType: 'text' });
   }
 
 }
