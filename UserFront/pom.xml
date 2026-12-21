@@ -22,6 +22,8 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<java.version>17</java.version>
+		<!-- Boot 3.4.x is end of OSS support; pin Tomcat past CVE-2026-24880 (fixed in 10.1.53). -->
+		<tomcat.version>10.1.63</tomcat.version>
 	</properties>
 
 	<dependencies>
