@@ -51,9 +51,11 @@ public class SecurityConfig {
                         .requestMatchers(PUBLIC_MATCHERS).permitAll()
                         .anyRequest().authenticated())
                 // AdminPortal is a cross-origin SPA without access to the token; a browser-set Origin
-                // header matching the trusted CORS origin is the CSRF check for its requests.
-                .csrf(csrf -> csrf.ignoringRequestMatchers(
-                        request -> allowedOrigins.contains(request.getHeader("Origin"))))
+                // header accepted by the CORS config is the CSRF check for its requests.
+                .csrf(csrf -> csrf.ignoringRequestMatchers(request -> {
+                    CorsConfiguration cors = corsConfigurationSource().getCorsConfiguration(request);
+                    return cors != null && cors.checkOrigin(request.getHeader("Origin")) != null;
+                }))
                 .cors(Customizer.withDefaults())
                 .formLogin(form -> form
                         .loginPage("/index")
