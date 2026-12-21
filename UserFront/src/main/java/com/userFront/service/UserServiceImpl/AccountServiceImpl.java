@@ -12,8 +12,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.userFront.dao.AccountNumberSequenceDao;
 import com.userFront.dao.PrimaryAccountDao;
 import com.userFront.dao.SavingsAccountDao;
+import com.userFront.domain.AccountNumberSequence;
 import com.userFront.domain.PrimaryAccount;
 import com.userFront.domain.PrimaryTransaction;
 import com.userFront.domain.SavingsAccount;
@@ -27,13 +29,17 @@ import com.userFront.service.UserService;
 @Service
 public class AccountServiceImpl implements AccountService {
 
-	private static int nextAccountNumber = 11223145;
+	private static final String ACCOUNT_NUMBER_SEQUENCE = "account_number";
+	private static final int INITIAL_ACCOUNT_NUMBER = 11223145;
 
 	@Autowired
 	private PrimaryAccountDao primaryAccountDao;
 
 	@Autowired
 	private SavingsAccountDao savingsAccountDao;
+
+	@Autowired
+	private AccountNumberSequenceDao accountNumberSequenceDao;
 
 	@Autowired
 	private UserService userService;
@@ -44,6 +50,7 @@ public class AccountServiceImpl implements AccountService {
 	@PersistenceContext
 	private EntityManager entityManager;
 
+	@Transactional
 	public PrimaryAccount createPrimaryAccount() {
 		PrimaryAccount primaryAccount = new PrimaryAccount();
 		primaryAccount.setAccountBalance(BigDecimal.ZERO);
@@ -54,6 +61,7 @@ public class AccountServiceImpl implements AccountService {
 		return primaryAccountDao.findByAccountNumber(primaryAccount.getAccountNumber());
 	}
 
+	@Transactional
 	public SavingsAccount createSavingsAccount() {
 		SavingsAccount savingsAccount = new SavingsAccount();
 		savingsAccount.setAccountBalance(BigDecimal.ZERO);
@@ -126,7 +134,20 @@ public class AccountServiceImpl implements AccountService {
     }
 
 	private int accountGen() {
-		return ++nextAccountNumber;
+		AccountNumberSequence sequence = entityManager.find(AccountNumberSequence.class, ACCOUNT_NUMBER_SEQUENCE,
+				LockModeType.PESSIMISTIC_WRITE);
+		if (sequence == null) {
+			int lastIssued = INITIAL_ACCOUNT_NUMBER;
+			for (Integer max : new Integer[] { primaryAccountDao.findMaxAccountNumber(), savingsAccountDao.findMaxAccountNumber() }) {
+				if (max != null && max > lastIssued) {
+					lastIssued = max;
+				}
+			}
+			sequence = new AccountNumberSequence(ACCOUNT_NUMBER_SEQUENCE, lastIssued);
+		}
+		sequence.setLastValue(sequence.getLastValue() + 1);
+		accountNumberSequenceDao.save(sequence);
+		return sequence.getLastValue();
 	}
 
 }
