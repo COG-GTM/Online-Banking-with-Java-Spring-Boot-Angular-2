@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.userFront.dao.RecipientDao;
 import com.userFront.domain.PrimaryAccount;
 import com.userFront.domain.Recipient;
 import com.userFront.domain.SavingsAccount;
@@ -28,6 +29,9 @@ public class TransferController {
 
 	@Autowired
 	private UserService userService;
+
+	@Autowired
+	private RecipientDao recipientDao;
 
 	@RequestMapping(value = "/betweenAccounts", method = RequestMethod.GET)
 	public String betweenAccounts(Model model) {
@@ -64,6 +68,10 @@ public class TransferController {
 
 	@RequestMapping(value = "/recipient/save", method = RequestMethod.POST)
 	public String recipientPost(@ModelAttribute("recipient") Recipient recipient, Principal principal) {
+		if (recipient.getId() != null
+				&& recipientDao.findByIdAndUserUsername(recipient.getId(), principal.getName()) == null) {
+			return "redirect:/transfer/recipient";
+		}
 
 		User user = userService.findByUsername(principal.getName());
 		recipient.setUser(user);
@@ -76,7 +84,10 @@ public class TransferController {
 	public String recipientEdit(@RequestParam(value = "recipientName") String recipientName, Model model,
 			Principal principal) {
 
-		Recipient recipient = transactionService.findRecipientByName(recipientName);
+		Recipient recipient = transactionService.findRecipientByName(recipientName, principal);
+		if (recipient == null) {
+			return "redirect:/transfer/recipient";
+		}
 		List<Recipient> recipientList = transactionService.findRecipientList(principal);
 
 		model.addAttribute("recipientList", recipientList);
@@ -90,7 +101,7 @@ public class TransferController {
 	public String recipientDelete(@RequestParam(value = "recipientName") String recipientName, Model model,
 			Principal principal) {
 
-		transactionService.deleteRecipientByName(recipientName);
+		transactionService.deleteRecipientByName(recipientName, principal);
 
 		List<Recipient> recipientList = transactionService.findRecipientList(principal);
 
@@ -116,7 +127,10 @@ public class TransferController {
 			@ModelAttribute("accountType") String accountType, @ModelAttribute("amount") String amount,
 			Principal principal) {
 		User user = userService.findByUsername(principal.getName());
-		Recipient recipient = transactionService.findRecipientByName(recipientName);
+		Recipient recipient = transactionService.findRecipientByName(recipientName, principal);
+		if (recipient == null) {
+			return "redirect:/transfer/toSomeoneElse";
+		}
 		transactionService.toSomeoneElseTransfer(recipient, accountType, amount, user.getPrimaryAccount(),
 				user.getSavingsAccount());
 
