@@ -11,6 +11,16 @@ Created two separate server:
 
 User-Front is a user-facing system and it includes modules such as User Signup/Login, Account, Transfer, Appointment, Transaction and User Profile.
 
+### Running
+
+UserFront reads its MySQL credentials from environment variables:
+
+```
+DB_USERNAME=<user> DB_PASSWORD=<password> mvn -f UserFront/pom.xml spring-boot:run
+```
+
+The same variables are required for `mvn test`.
+
 ## Admin Portal
 
 It is mainly used by Admin and it involves User Account and Appointment modules. Admin can enable/disable Users, view statements of every Users, confirm an appointment.
