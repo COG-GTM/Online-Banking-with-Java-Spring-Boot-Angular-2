@@ -22,6 +22,9 @@ final class TransactionAmounts {
 		if (value.signum() <= 0) {
 			throw new InvalidTransactionException("Amount must be greater than zero.");
 		}
+		if (value.precision() - value.scale() > 17) {
+			throw new InvalidTransactionException("Amount is too large.");
+		}
 		if (value.stripTrailingZeros().scale() > 2) {
 			throw new InvalidTransactionException("Amount cannot have more than 2 decimal places.");
 		}
