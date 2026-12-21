@@ -120,6 +120,9 @@ public class TransferController {
 			Principal principal) {
 		User user = userService.findByUsername(principal.getName());
 		Recipient recipient = transactionService.findRecipientByName(recipientName, principal);
+		if (recipient == null) {
+			return "redirect:/transfer/toSomeoneElse";
+		}
 		transactionService.toSomeoneElseTransfer(recipient, accountType, amount, user.getPrimaryAccount(),
 				user.getSavingsAccount());
 
